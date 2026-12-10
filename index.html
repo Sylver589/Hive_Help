@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5BE39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Hive Help — Humber Student App</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mobile-app.css">
+  <link rel="apple-touch-icon" href="icons/app-192.png">
+  <link rel="icon" href="icons/app-192.png" type="image/png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="device-stage">
+    <div class="app-device">
+      <!-- App Status Bar -->
+      <div class="status-bar status-bar--light" aria-hidden="true">
+        <span>9:41</span>
+        <span>Hive Help</span>
+        <span class="status-bar__icons">
+          <span>5G</span>
+          <span class="status-bar__pill"></span>
+        </span>
+      </div>
+
+
+
+      <!-- Scrollable App Screen -->
+      <main id="main-content" class="app-scroll">
+        <section class="welcome-lockup" aria-label="Hive Help"><div class="opening-wordmark" aria-hidden="true"><span class="opening-h">H</span><span class="opening-words"><span>IVE</span><span>ELP</span></span><span class="opening-comb"><svg viewBox="0 0 90 92" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 4 53 17 53 43 30 56 7 43 7 17Z M76 30 53 43 53 69 76 82 89 74 M30 56 30 82 53 95"/></svg></span></div></section>
+        <section class="card" aria-label="Sign in or register">
+
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Humber Email</label>
+              <input
+                class="form-input"
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="N01234567 or name@humber.ca"
+                autocomplete="email"
+                aria-describedby="login-email-hint login-email-error"
+                required
+              >
+              <button type="button" class="email-suggestion" id="email-suggestion" hidden></button><p id="login-email-hint" class="form-hint">Use a sample Humber email and password for this prototype.</p>
+              <p id="login-email-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input
+                class="form-input"
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="At least 6 characters"
+                autocomplete="current-password"
+                aria-describedby="login-password-error"
+                required
+              >
+              <p id="login-password-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+          </form>
+          <div class="divider-or" aria-hidden="true">or</div>
+
+          <a href="register.html" class="btn btn--secondary btn--full">Register</a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/install.js"></script>
+</body>
+</html>

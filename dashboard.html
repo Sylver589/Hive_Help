@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5BE39">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Hive Help — Your study companion</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mobile-app.css">
+  <link rel="apple-touch-icon" href="icons/app-192.png">
+  <link rel="icon" href="icons/app-192.png" type="image/png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#dashboard-main">Skip to dashboard content</a>
+
+  <div class="device-stage">
+    <div class="app-device">
+      <!-- App Status Bar -->
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <span>Hive Help</span>
+        <span class="status-bar__icons">
+          <span>5G</span>
+          <span class="status-bar__pill"></span>
+        </span>
+      </div>
+
+      <!-- App Top Header -->
+      <header class="app-header app-header--blue">
+        <div class="app-header__left">
+          <button
+            type="button"
+            class="icon-btn"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="app-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="logo-slot" aria-label="Logo space"></span><div><h1 class="app-header__title">Hive Help</h1><span class="header-subtitle">Your study companion</span></div>
+        </div>
+
+        <div class="topbar__actions"><span id="signed-in-label" class="signed-in-label"></span>
+          <button type="button" class="icon-btn" id="calendar-btn" aria-label="Open calendar" title="Calendar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"/></svg></button><button
+            type="button"
+            class="icon-btn"
+            id="notifications-btn"
+            aria-label="Notifications"
+            aria-expanded="false"
+            aria-controls="notifications-popover"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="badge-dot" aria-hidden="true"></span>
+          </button>
+
+          <button
+            type="button"
+            class="avatar-btn"
+            id="profile-btn"
+            aria-label="Student profile menu"
+            aria-expanded="false"
+            aria-controls="profile-popover"
+          >
+            H
+          </button>
+
+          <!-- Notifications Popover -->
+          <div id="notifications-popover" class="popover" role="region" aria-label="Recent notifications" hidden>
+            <h2 class="popover__title">Notifications</h2>
+            <ul id="notifications-list" class="popover__list"></ul>
+          </div>
+
+          <!-- Profile Popover -->
+          <div id="profile-popover" class="popover" role="region" aria-label="Student account details" hidden>
+            <h2 class="popover__title">Student Profile</h2>
+            <div id="profile-summary" style="font-size: 0.82rem; margin-bottom: 0.7rem;"></div>
+            <a href="index.html" id="logout-link" class="btn btn--secondary btn--full">Sign Out</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Slide-Out App Drawer -->
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+      <aside id="app-drawer" class="app-drawer" aria-label="App navigation drawer" hidden>
+        <div class="drawer__header">
+          <div class="brand-lockup">
+            <span class="logo-slot" aria-label="Logo space"></span>
+            <div>
+              <strong style="color: var(--blue-primary);">Hive Help</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">Humber Student App</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn icon-btn--light" id="close-drawer-btn" aria-label="Close menu">✕</button>
+        </div>
+
+        <div id="sidebar-student-info" class="student-pill-card"></div>
+
+        <nav aria-label="App sections">
+          <ul class="drawer__nav">
+            <li><button type="button" class="drawer__link" data-nav-tab="home" aria-current="page">Dashboard</button></li>
+            <li><button type="button" class="drawer__link" data-nav-tab="notes">Notes</button></li>
+            <li><button type="button" class="drawer__link" data-nav-tab="questions">Questions</button></li>
+            <li><button type="button" class="drawer__link" data-nav-tab="communities">Course spaces</button></li><li><button type="button" class="drawer__link" data-nav-tab="events">Study events</button></li>
+            <li><button type="button" class="drawer__link" data-nav-tab="assignments">Assignments</button></li><li><button type="button" class="drawer__link" data-nav-tab="reminders">Reminders</button></li><li><button type="button" class="drawer__link" data-nav-tab="calendar">Calendar</button></li>
+          </ul>
+        </nav>
+
+        <label class="buzz-toggle"><span><strong>Buzz Notes</strong><small>Show helpful explanations</small></span><input id="buzz-toggle" type="checkbox" role="switch" checked><span class="switch-track" aria-hidden="true"></span></label><div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn--secondary btn--full" id="install-app" hidden>Install Hive Help</button><p id="install-help" class="install-help" role="status" hidden></p><a href="index.html" class="btn btn--ghost btn--full" id="sidebar-logout">Switch Account / Log Out</a>
+        </div>
+      </aside>
+
+      <!-- Scrollable App Main Body -->
+      <main id="dashboard-main" class="app-scroll app-scroll--with-nav">
+        <!-- TAB 1: HOME -->
+        <section id="panel-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home">
+          <div class="home-hero">
+            <div class="eyebrow">YOUR STUDY SPACE</div><h2 id="home-greeting">Welcome, student.</h2>
+            <p>Catch up on what you missed, find shared notes, and get answers from classmates.</p>
+            <div class="hero-actions"><button class="btn btn--primary" data-jump-tab="notes">Find class notes →</button><button class="btn btn--secondary" data-jump-tab="questions">Ask or answer a question</button></div>
+            <div class="honey-pattern" aria-hidden="true"></div>
+          </div>
+          <div class="home-section-heading dashboard-controls"><div><h3 class="section-title">Your dashboard</h3><p class="form-hint">Your saved resources, flagged items and updates.</p></div><label class="dashboard-filter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="sr-only">Filter dashboard</span><select id="dashboard-filter" class="form-select"><option value="all">All items</option><option value="notes">Notes</option><option value="questions">Questions</option><option value="assignments">Assignments</option><option value="reminders">Reminders</option><option value="notifications">Notifications</option><option value="events">Study events</option></select></label></div>
+          <div class="dashboard-row-wrap"><div id="home-summary-grid" class="horizontal-cards" aria-label="Dashboard cards" tabindex="0"></div><div class="dashboard-row-controls"><span id="dashboard-count" class="form-hint" aria-live="polite"></span><div><button type="button" class="icon-btn icon-btn--light" id="dashboard-prev" aria-label="Previous dashboard cards">←</button><button type="button" class="icon-btn icon-btn--light" id="dashboard-next" aria-label="Next dashboard cards">→</button></div></div></div>
+          <div class="home-footer"><button type="button" class="btn btn--ghost" data-jump-tab="assignments">View assignment checklist →</button><button type="button" class="btn btn--ghost" id="reopen-guide">Quick tour</button><button type="button" class="btn btn--ghost" data-jump-tab="communities">Course spaces →</button></div>
+          <details class="assignment-guide buzz-note"><summary>Buzz Note · Your dashboard</summary><p>Bookmark notes or questions, flag assignments or reminders, and use the filter to find them here. Swipe sideways or use the arrows to browse cards.</p></details>
+        </section>
+
+        <!-- TAB 2: NOTES -->
+        <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
+          <div class="section-header">
+            <h2 class="section-title">Class notes</h2>
+            <button type="button" class="btn btn--primary" id="toggle-upload-btn" aria-expanded="false" aria-controls="upload-note-panel">
+              + Share a note
+            </button>
+          </div>
+
+          <div id="upload-note-panel" class="inline-panel" hidden>
+            <h3 style="margin: 0 0 0.75rem; font-size: 1rem; color: var(--blue-primary);">Share class notes</h3>
+            <form id="upload-note-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="note-title">Note Title</label>
+                <input class="form-input" type="text" id="note-title" placeholder="e.g., Week 10 Study Guide" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-course">Course or space</label>
+                <input class="form-input" type="text" id="note-course" placeholder="e.g., COMP 213" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-program">Program</label>
+                <select class="form-select" id="note-program" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-semester">Semester</label>
+                <select class="form-select" id="note-semester" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-filetype">Format</label>
+                <select class="form-select" id="note-filetype" required>
+                  <option value="PDF">PDF</option>
+                  <option value="Image">Image</option>
+                  <option value="Text">Text</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-file">Attach File (optional, up to 500 KB)</label>
+                <input class="form-input" type="file" id="note-file" accept=".pdf,image/*,.txt">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-content">Summary / Note Text</label>
+                <textarea class="form-textarea" id="note-content" placeholder="Write key takeaways or study notes..." required></textarea>
+              </div>
+              <p id="upload-note-error" class="form-error" role="alert" aria-live="polite"></p>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" class="btn btn--primary" style="flex: 1;">Publish</button>
+                <button type="button" class="btn btn--ghost" id="cancel-upload-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="filter-stack" role="search" aria-label="Filter class notes">
+            <div>
+              <label class="sr-only" for="notes-search">Search notes</label>
+              <input class="form-input" type="search" id="notes-search" placeholder="Search title, course, or author...">
+            </div>
+            <div class="filter-row">
+              <div>
+                <label class="sr-only" for="filter-course">Course</label>
+                <select class="form-select" id="filter-course">
+                  <option value="">Course</option>
+                </select>
+              </div>
+              <div>
+                <label class="sr-only" for="filter-program">Program</label>
+                <select class="form-select" id="filter-program">
+                  <option value="">Program</option>
+                </select>
+              </div>
+              <div>
+                <label class="sr-only" for="filter-semester">Semester</label>
+                <select class="form-select" id="filter-semester">
+                  <option value="">Semester</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="notes-list" class="cards-stack"></div>
+        </section>
+
+        <!-- TAB 3: QUESTIONS -->
+        <section id="panel-questions" class="tab-panel" role="tabpanel" aria-labelledby="tab-questions" hidden>
+          <div class="section-header">
+            <h2 class="section-title">Questions &amp; answers</h2>
+            <button type="button" class="btn btn--primary" id="toggle-question-btn" aria-expanded="false" aria-controls="ask-question-panel">
+              + Ask Question
+            </button>
+          </div>
+
+          <div id="ask-question-panel" class="inline-panel" hidden>
+            <h3 style="margin: 0 0 0.75rem; font-size: 1rem; color: var(--blue-primary);">Ask a Question</h3>
+            <form id="ask-question-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="question-title">Question Title</label>
+                <input class="form-input" type="text" id="question-title" placeholder="What do you need help with?" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="question-course">Course or space</label>
+                <input class="form-input" type="text" id="question-course" placeholder="e.g., COMP 213" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="question-details">Details</label>
+                <textarea class="form-textarea" id="question-details" placeholder="Add context or what you tried..." required></textarea>
+              </div>
+              <label class="notify-choice"><input type="checkbox" id="question-notify" checked> Notify classmates in this program (demo)</label><p class="form-hint">Alerts appear in this browser only; no real messages are sent.</p><p id="ask-question-error" class="form-error" role="alert" aria-live="polite"></p>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" class="btn btn--primary" style="flex: 1;">Post</button>
+                <button type="button" class="btn btn--ghost" id="cancel-question-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <p class="page-intro">Ask about missed class information or help a classmate by answering an open question.</p><details class="assignment-guide buzz-note"><summary>Buzz Note · Questions</summary><p>Ask your course community about missed material or reply to help another student.</p></details><div class="qa-filter"><label>Course / space<select id="question-filter-course" class="form-select"><option value="">All spaces</option></select></label><label>Show<select id="question-filter-status" class="form-select"><option value="">All questions</option><option value="open">Needs an answer</option><option value="answered">Answered</option></select></label></div><div id="questions-list" class="cards-stack"></div>
+        </section>
+
+        <!-- Course communities -->
+        <section id="panel-communities" class="tab-panel" role="tabpanel" aria-labelledby="tab-communities" hidden>
+          <div class="section-header"><h2 class="section-title">Course spaces</h2></div><p class="page-intro">Ready-made spaces for class notes and questions. Create a custom space for a study group or semester cohort.</p>
+          <details class="assignment-guide buzz-note"><summary>Buzz Note · Course spaces</summary><p>Course spaces are already available; custom spaces are for your own study groups.</p></details><h3 class="subheading">Ready-made course spaces</h3><div id="course-spaces" class="space-grid"></div>
+          <div class="section-header custom-heading"><h3 class="section-title">Custom spaces</h3></div><form id="create-space-form" class="inline-panel"><label class="form-label" for="space-name">Space name</label><input class="form-input" id="space-name" maxlength="45" required placeholder="e.g., Semester 3 study group"><button class="btn btn--primary" type="submit">Create space</button></form><div id="custom-spaces" class="space-grid"></div>
+        </section>
+        <!-- TAB 4: EVENTS -->
+        <section id="panel-events" class="tab-panel" role="tabpanel" aria-label="Study events" hidden>
+          <div class="section-header">
+            <h2 class="section-title">Study events</h2>
+            <button type="button" class="btn btn--ghost" id="events-filter-btn" aria-pressed="false">Bookmarked</button>
+          </div>
+          <ul id="events-list" class="checklist"></ul>
+        </section>
+
+        <!-- TAB 5: ASSIGNMENTS -->
+        <section id="panel-assignments" class="tab-panel" role="tabpanel" aria-labelledby="tab-assignments" hidden>
+          <div class="section-header">
+            <h2 class="section-title">Assignments</h2>
+            <button type="button" class="btn btn--primary" id="toggle-assignment-btn" aria-expanded="false" aria-controls="add-assignment-panel">
+              + Add
+            </button>
+          </div>
+
+          <div id="add-assignment-panel" class="inline-panel" hidden>
+            <h3 style="margin: 0 0 0.75rem; font-size: 1rem; color: var(--blue-primary);">Add Assignment</h3>
+            <form id="add-assignment-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="assignment-title">Assignment Title</label>
+                <input class="form-input" type="text" id="assignment-title" placeholder="e.g., COMP 225 · Lab 6" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="assignment-due">Due date</label><input class="form-input" type="date" id="assignment-due" required></div><div class="form-group"><label class="form-label" for="assignment-details">Details</label><textarea class="form-textarea" id="assignment-details" placeholder="e.g., Worth 10%, submit on Blackboard"></textarea>
+              </div>
+              <p id="add-assignment-error" class="form-error" role="alert" aria-live="polite"></p>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" class="btn btn--primary" style="flex: 1;">Save</button>
+                <button type="button" class="btn btn--ghost" id="cancel-assignment-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <details class="assignment-guide buzz-note"><summary>Buzz Note · What do the check and flag mean?</summary><p><strong>Check:</strong> mark an assignment complete. <strong>Flag:</strong> highlight an important assignment for later. Click again to undo either action.</p></details><ul id="assignments-list" class="checklist"></ul>
+        </section>
+
+        <section id="panel-reminders" class="tab-panel" role="tabpanel" aria-labelledby="tab-reminders" hidden><div class="section-header"><h2 class="section-title">Reminders</h2><button class="btn btn--primary" id="toggle-reminder" aria-expanded="false">+ Add reminder</button></div><details class="assignment-guide buzz-note"><summary>Buzz Note · Personal reminders</summary><p>Track deadlines, appointments or anything that isn't an assignment. Reminders also appear in your calendar.</p></details><form id="reminder-form" class="inline-panel" hidden><div class="form-group"><label class="form-label" for="reminder-title">Title</label><input id="reminder-title" class="form-input" required maxlength="120"></div><div class="form-group"><label class="form-label" for="reminder-date">Date</label><input id="reminder-date" type="date" class="form-input" required></div><div class="form-group"><label class="form-label" for="reminder-details">Details</label><textarea id="reminder-details" class="form-textarea"></textarea></div><button class="btn btn--primary" type="submit">Save reminder</button> <button class="btn btn--ghost" id="cancel-reminder" type="button">Cancel</button></form><ul id="reminders-list" class="checklist"></ul></section>
+        <section id="panel-calendar" class="tab-panel" aria-label="Calendar" hidden><div class="section-header"><h2 class="section-title">Calendar</h2><button class="btn btn--secondary" id="calendar-today">Today</button></div><details class="assignment-guide buzz-note"><summary>Buzz Note · Your calendar</summary><p>Assignments and personal reminders appear together. Select a date to see what is scheduled.</p></details><div class="calendar-toolbar"><button class="btn btn--secondary" id="calendar-prev" aria-label="Previous month">←</button><h3 id="calendar-month"></h3><button class="btn btn--secondary" id="calendar-next" aria-label="Next month">→</button></div><div id="calendar-grid" class="calendar-grid"></div><div class="calendar-legend"><span>● Assignment</span><span>● Reminder</span></div><h3 id="calendar-day-title"></h3><ul id="calendar-agenda" class="checklist"></ul></section>
+      </main>
+
+      <!-- Bottom App Tab Navigation -->
+      <nav class="bottom-nav" role="tablist" aria-label="Dashboard app navigation">
+        <button type="button" class="bottom-nav__btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="bottom-nav__btn" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" data-tab="notes">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </span>
+          <span>Notes</span>
+        </button>
+
+        <button type="button" class="bottom-nav__btn" role="tab" id="tab-questions" aria-controls="panel-questions" aria-selected="false" data-tab="questions">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <span>Questions</span>
+        </button>
+
+        <button type="button" class="bottom-nav__btn" role="tab" id="tab-communities" aria-controls="panel-communities" aria-selected="false" data-tab="communities"><span class="bottom-nav__icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Spaces</span></button>
+        <button type="button" class="bottom-nav__btn" role="tab" id="tab-assignments" aria-controls="panel-assignments" aria-selected="false" data-tab="assignments">
+          <span class="bottom-nav__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <span>Tasks</span>
+        </button>
+      <button type="button" class="bottom-nav__btn" role="tab" id="tab-reminders" aria-controls="panel-reminders" aria-selected="false" data-tab="reminders"><span class="bottom-nav__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Remind</span></button></nav>
+
+      <dialog id="welcome-guide" class="welcome-guide"><div class="eyebrow">WELCOME TO HIVE HELP</div><h2>Get back on track.</h2><p>Hive Help is a student-to-student space for catching up after class.</p><ol class="guide-list"><li><strong>Find notes</strong><span>Choose your course and read shared class takeaways.</span></li><li><strong>Ask or answer</strong><span>Ask a question or help someone who missed class.</span></li><li><strong>Stay organized</strong><span>Use course spaces and keep track of assignments.</span></li></ol><button id="finish-guide" class="btn btn--primary btn--full">Let's get started →</button><p class="form-hint">Demo · Sample content and local browser storage. Not connected to Humber.</p></dialog>
+      <!-- Toast Feedback Banner -->
+      <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Note Preview Bottom-Sheet Modal -->
+      <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-note-title" hidden>
+        <div class="modal-dialog">
+          <div class="item-card__top">
+            <div>
+              <span class="pill" id="modal-note-course">COURSE</span>
+              <h2 id="modal-note-title" style="margin: 0.4rem 0 0; font-size: 1.05rem; color: var(--blue-primary);">Note Title</h2>
+            </div>
+            <button type="button" class="icon-btn icon-btn--light" id="close-modal-btn" aria-label="Close note preview">✕</button>
+          </div>
+          <p id="modal-note-meta" class="form-hint"></p>
+          <pre id="modal-note-content" class="modal-content-pre"></pre>
+          <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+            <button type="button" class="btn btn--primary" id="modal-download-btn">Download note</button>
+            <button type="button" class="btn btn--ghost" id="modal-close-footer-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/install.js"></script>
+</body>
+</html>
