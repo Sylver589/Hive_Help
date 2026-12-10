@@ -43,3 +43,26 @@ body[data-page=dashboard] .app-scroll {scrollbar-width:thin; scrollbar-color:#D9
 .welcome-guide {width:342px; max-width:calc(100% - 28px); max-height:calc(100dvh - 52px); padding:22px;}
 .welcome-guide::backdrop {background:#08294B60; backdrop-filter:none;}
 #install-app,#install-help {display:none!important;}
+
+
+/* Desktop preview mode toggle */
+.preview-toggle-wrap{position:fixed;top:16px;right:16px;z-index:2000;display:flex;}
+.preview-toggle{display:flex;align-items:center;gap:.5rem;padding:.75rem .95rem;border:1px solid #D9CDAE;border-radius:999px;background:#FFFFFFE8;backdrop-filter:blur(8px);color:#08294B;box-shadow:0 8px 24px rgba(8,41,75,.10);font:600 14px/1.1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;}
+.preview-toggle__label{font-weight:700;opacity:.72;}
+.preview-toggle__state{display:inline-flex;align-items:center;gap:.4rem;}
+.preview-toggle__state::before{content:"";width:10px;height:10px;border-radius:999px;background:#F5BE39;box-shadow:0 0 0 2px #FCECC0 inset;}
+body.preview-expanded .preview-toggle__state::before{background:#003A70;box-shadow:0 0 0 2px #BFD1E7 inset;}
+@media (max-width: 767px), (pointer: coarse) and (max-width: 1024px){.preview-toggle-wrap{display:none!important;}}
+
+/* Expanded presentation mode on desktop */
+body.preview-expanded .device-stage,
+body.preview-expanded[data-page=login] .device-stage,
+body.preview-expanded[data-page=register] .device-stage{justify-content:flex-start;padding:72px 24px 24px;}
+body.preview-expanded[data-page] .app-device{width:min(1100px,calc(100vw - 48px));height:min(calc(100dvh - 96px),980px);border:0;border-radius:26px;box-shadow:0 14px 40px rgba(8,41,75,.10),0 0 0 1px #E6DAB7 inset;zoom:1;background:#fffdf8;}
+body.preview-expanded[data-page] .status-bar{display:none!important;}
+body.preview-expanded[data-page=login] .welcome-lockup{min-height:290px;}
+body.preview-expanded[data-page=login] .app-scroll,body.preview-expanded[data-page=register] .app-scroll{overflow-y:auto;}
+body.preview-expanded .app-header{position:sticky;top:0;z-index:20;}
+body.preview-expanded .app-scroll--with-nav{padding-bottom:98px;}
+body.preview-expanded .home-hero{max-width:none;}
+body.preview-expanded .home-footer{flex-wrap:wrap;}
