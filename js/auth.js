@@ -135,6 +135,60 @@
     }
   }
 
+  // Retain the native dropdown (including faculty groupings), but narrow it as students type.
+  function setupProgramSearch() {
+    const select = document.getElementById("reg-program");
+    const input = document.getElementById("reg-program-search");
+    if (!select || !input) return;
+    const clear = document.getElementById("clear-program-search");
+    const status = document.getElementById("program-search-status");
+    const original = Array.from(select.children).map(node => node.cloneNode(true));
+    const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    function matches(option, group, terms) {
+      const text = normalize(option.textContent + " " + group);
+      const acronym = normalize(option.textContent).split(" ").filter(w => !["of", "and", "the", "in", "for"].includes(w)).map(w => w[0]).join("");
+      const extra = option.textContent.toLowerCase().includes("multimedia design") ? " mmdd " : "";
+      return terms.every(term => text.includes(term) || (acronym + extra).includes(term));
+    }
+    function filter() {
+      const previous = select.value;
+      const terms = normalize(input.value).split(" ").filter(Boolean);
+      let count = 0;
+      const fragment = document.createDocumentFragment();
+      for (const node of original) {
+        if (node.tagName === "OPTGROUP") {
+          const group = node.cloneNode(false);
+          for (const option of node.children) {
+            if (matches(option, node.label, terms)) { group.append(option.cloneNode(true)); count++; }
+          }
+          if (group.children.length) fragment.append(group);
+        } else if (!node.value || matches(node, "", terms)) {
+          const option = node.cloneNode(true);
+          if (!option.value) option.textContent = count === 0 && terms.length ? "Select a matching program" : "Select your program";
+          else count++;
+          fragment.append(option);
+        }
+      }
+      select.replaceChildren(fragment);
+      select.value = Array.from(select.options).some(o => o.value === previous) ? previous : "";
+      if (!count) select.options[0].textContent = "No matching programs";
+      status.textContent = count ? `${count} program${count === 1 ? "" : "s"}${terms.length ? " match your search" : " available"}.` : "No matches. Try another search or clear it.";
+      clear.hidden = !input.value;
+    }
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        const options = Array.from(select.options).filter(o => o.value);
+        if (options.length === 1) { select.value = options[0].value; select.dispatchEvent(new Event("change", {bubbles:true})); }
+        select.focus();
+      }
+    });
+    clear.addEventListener("click", () => { input.value = ""; filter(); input.focus(); });
+    document.getElementById("program-search-wrap").hidden = false;
+    filter();
+  }
+
   function setupRegisterForm() {
     const form = document.getElementById("register-form");
     if (!form) return;
@@ -237,7 +291,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     setupLoginForm();
 
-    populateRegisterDropdowns();
     setupRegisterForm();
+    populateRegisterDropdowns().catch(error => console.warn("Using built-in program list:", error)).then(setupProgramSearch);
   });
 })();

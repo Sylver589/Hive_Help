@@ -10,6 +10,8 @@
   
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mobile-app.css">
+  <link rel="stylesheet" href="css/phone-frame.css" media="(min-width: 768px) and (pointer: fine), (min-width: 1025px)">
+  <script src="js/phone-frame.js"></script>
   <link rel="apple-touch-icon" href="icons/app-192.png">
   <link rel="icon" href="icons/app-192.png" type="image/png">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -46,7 +48,7 @@
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <span class="logo-slot" aria-label="Logo space"></span><div><h1 class="app-header__title">Hive Help</h1><span class="header-subtitle">Your study companion</span></div>
+          <img class="logo-slot logo-slot--navy" src="icons/hive-logo-navy.png" alt="" width="37" height="37"><div><h1 class="app-header__title">Hive Help</h1><span class="header-subtitle">Your study companion</span></div>
         </div>
 
         <div class="topbar__actions"><span id="signed-in-label" class="signed-in-label"></span>
@@ -96,7 +98,7 @@
       <aside id="app-drawer" class="app-drawer" aria-label="App navigation drawer" hidden>
         <div class="drawer__header">
           <div class="brand-lockup">
-            <span class="logo-slot" aria-label="Logo space"></span>
+            <span class="logo-slot logo-slot--cream"><img src="icons/hive-logo-cream.png" alt="" width="26" height="26"></span>
             <div>
               <strong style="color: var(--blue-primary);">Hive Help</strong>
               <div style="font-size: 0.74rem; color: var(--text-muted);">Humber Student App</div>
@@ -301,7 +303,7 @@
         </section>
 
         <section id="panel-reminders" class="tab-panel" role="tabpanel" aria-labelledby="tab-reminders" hidden><div class="section-header"><h2 class="section-title">Reminders</h2><button class="btn btn--primary" id="toggle-reminder" aria-expanded="false">+ Add reminder</button></div><details class="assignment-guide buzz-note"><summary>Buzz Note · Personal reminders</summary><p>Track deadlines, appointments or anything that isn't an assignment. Reminders also appear in your calendar.</p></details><form id="reminder-form" class="inline-panel" hidden><div class="form-group"><label class="form-label" for="reminder-title">Title</label><input id="reminder-title" class="form-input" required maxlength="120"></div><div class="form-group"><label class="form-label" for="reminder-date">Date</label><input id="reminder-date" type="date" class="form-input" required></div><div class="form-group"><label class="form-label" for="reminder-details">Details</label><textarea id="reminder-details" class="form-textarea"></textarea></div><button class="btn btn--primary" type="submit">Save reminder</button> <button class="btn btn--ghost" id="cancel-reminder" type="button">Cancel</button></form><ul id="reminders-list" class="checklist"></ul></section>
-        <section id="panel-calendar" class="tab-panel" aria-label="Calendar" hidden><div class="section-header"><h2 class="section-title">Calendar</h2><button class="btn btn--secondary" id="calendar-today">Today</button></div><details class="assignment-guide buzz-note"><summary>Buzz Note · Your calendar</summary><p>Assignments and personal reminders appear together. Select a date to see what is scheduled.</p></details><div class="calendar-toolbar"><button class="btn btn--secondary" id="calendar-prev" aria-label="Previous month">←</button><h3 id="calendar-month"></h3><button class="btn btn--secondary" id="calendar-next" aria-label="Next month">→</button></div><div id="calendar-grid" class="calendar-grid"></div><div class="calendar-legend"><span>● Assignment</span><span>● Reminder</span></div><h3 id="calendar-day-title"></h3><ul id="calendar-agenda" class="checklist"></ul></section>
+        <section id="panel-calendar" class="tab-panel" aria-label="Calendar" hidden><div class="section-header"><h2 class="section-title">Calendar</h2><button class="btn btn--secondary" id="calendar-today">Today</button></div><details class="assignment-guide buzz-note"><summary>Buzz Note · Your calendar</summary><p>Assignments and personal reminders appear together. Select a date to see what is scheduled.</p></details><section id="calendar-day-panel" class="calendar-day-panel" aria-labelledby="calendar-day-title"><p class="eyebrow">Selected date</p><h3 id="calendar-day-title" aria-live="polite"></h3><ul id="calendar-agenda" class="checklist"></ul></section><div class="calendar-toolbar"><button class="btn btn--secondary" id="calendar-prev" aria-label="Previous month">←</button><h3 id="calendar-month"></h3><button class="btn btn--secondary" id="calendar-next" aria-label="Next month">→</button></div><div id="calendar-grid" class="calendar-grid"></div><div class="calendar-legend"><span>● Assignment</span><span>● Reminder</span></div></section>
       </main>
 
       <!-- Bottom App Tab Navigation -->
@@ -346,7 +348,7 @@
         </button>
       <button type="button" class="bottom-nav__btn" role="tab" id="tab-reminders" aria-controls="panel-reminders" aria-selected="false" data-tab="reminders"><span class="bottom-nav__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Remind</span></button></nav>
 
-      <dialog id="welcome-guide" class="welcome-guide"><div class="eyebrow">WELCOME TO HIVE HELP</div><h2>Get back on track.</h2><p>Hive Help is a student-to-student space for catching up after class.</p><ol class="guide-list"><li><strong>Find notes</strong><span>Choose your course and read shared class takeaways.</span></li><li><strong>Ask or answer</strong><span>Ask a question or help someone who missed class.</span></li><li><strong>Stay organized</strong><span>Use course spaces and keep track of assignments.</span></li></ol><button id="finish-guide" class="btn btn--primary btn--full">Let's get started →</button><p class="form-hint">Demo · Sample content and local browser storage. Not connected to Humber.</p></dialog>
+      <dialog id="welcome-guide" class="welcome-guide"><span class="tour-brand"><img src="icons/hive-logo-yellow.png" alt="" width="32" height="32"></span><div class="eyebrow">WELCOME TO HIVE HELP</div><h2>Get back on track.</h2><p>Hive Help is a student-to-student space for catching up after class.</p><ol class="guide-list"><li><strong>Find notes</strong><span>Choose your course and read shared class takeaways.</span></li><li><strong>Ask or answer</strong><span>Ask a question or help someone who missed class.</span></li><li><strong>Stay organized</strong><span>Use course spaces and keep track of assignments.</span></li></ol><button id="finish-guide" class="btn btn--primary btn--full">Let's get started →</button><p class="form-hint">Demo · Sample content and local browser storage. Not connected to Humber.</p></dialog>
       <!-- Toast Feedback Banner -->
       <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
 

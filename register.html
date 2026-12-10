@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F5BE39">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>New Students — Hive Help App</title>
+  <title>New Students — Hive Help</title>
   <link rel="manifest" href="manifest.json">
   
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mobile-app.css">
+  <link rel="stylesheet" href="css/phone-frame.css" media="(min-width: 768px) and (pointer: fine), (min-width: 1025px)">
+  <script src="js/phone-frame.js"></script>
   <link rel="apple-touch-icon" href="icons/app-192.png">
   <link rel="icon" href="icons/app-192.png" type="image/png">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -32,7 +34,7 @@
       <!-- App Top Header -->
       <header class="app-header">
         <a class="brand-lockup" href="index.html">
-          <span class="logo-slot" aria-label="Logo space"></span>
+          <img class="logo-slot logo-slot--navy" src="icons/hive-logo-navy.png" alt="" width="37" height="37">
           <div>
             <span class="brand-title">Hive Help</span>
           </div>
@@ -67,6 +69,11 @@
 
             <div class="form-group">
               <label class="form-label" for="reg-program">Program</label>
+              <div class="program-search-wrap" id="program-search-wrap" hidden>
+                <label class="form-hint" for="reg-program-search">Search programs</label>
+                <div class="program-search-field"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input class="form-input" id="reg-program-search" type="search" autocomplete="off" placeholder="e.g. Marketing, Nursing, MMDD" aria-controls="reg-program" aria-describedby="program-search-status"><button type="button" id="clear-program-search" class="btn btn--ghost" hidden aria-label="Clear program search">Clear</button></div>
+                <p class="form-hint program-search-status" id="program-search-status" role="status" aria-live="polite"></p>
+              </div>
               <select
                 class="form-select"
                 id="reg-program"

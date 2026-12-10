@@ -2,8 +2,8 @@
 :root { --app-width: 520px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
 html,body { background: #FCF8EC; }
 .device-stage { display:flex; justify-content:flex-start; align-items:center; padding:0; min-height:100dvh; background:#FCF8EC; }
-body[data-page=dashboard] .app-device { display:flex; flex-direction:column; width:100%; max-width:var(--app-width); height:100dvh; min-height:0; overflow:hidden; }
-body[data-page=login] .app-device,body[data-page=register] .app-device { max-width:var(--app-width); margin:0 auto; }
+body[data-page=dashboard] .app-device { display:flex; flex-direction:column; width:100%; max-width:none; height:100dvh; min-height:0; overflow:hidden; }
+body[data-page=login] .app-device,body[data-page=register] .app-device { max-width:none; margin:0 auto; }
 .status-bar { display:none!important; }
 .app-header,.app-header--blue { flex-shrink:0; min-height:calc(64px + var(--safe-top)); padding:calc(8px + var(--safe-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left)); gap:6px; }
 .app-header__left { gap:6px; }
@@ -51,5 +51,17 @@ body[data-page=login] .app-scroll>.card { padding:20px; }
 body[data-page=register] .app-scroll { padding:16px 14px calc(30px + var(--safe-bottom)); }
 .install-help { margin:10px 0 0; font-size:.82rem; color:var(--blue-dark); }
 @media(max-width:360px){ .app-header .logo-slot{display:none}.app-header__title{font-size:1rem}.app-header .icon-btn{min-width:36px;padding:6px}.bottom-nav__btn{font-size:.55rem}.dashboard-controls{flex-wrap:wrap}.calendar-cell{min-height:42px}.section-header{flex-wrap:wrap}.qa-filter{grid-template-columns:1fr} }
-@media(min-width:521px){ .device-stage{background:#FFF3D1}.app-device{box-shadow:0 0 0 1px #D9CBA7!important} }
+
 @media(prefers-reduced-motion:reduce){ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important} }
+
+/* The responsive app uses the full viewport, including landscape phones. */
+body[data-page=dashboard] .app-device { max-width:none; }
+body[data-page=register] .app-scroll { max-width:720px; }
+
+/* Approved Hive Help mark: keep source proportions and existing screen layout. */
+.logo-slot--navy{border:0!important;background:transparent!important;border-radius:0!important;object-fit:contain;padding:2px;flex-shrink:0;}
+.logo-slot--cream{border:0!important;background:#003A70!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:9px!important;padding:5px;}
+.logo-slot--cream img{width:100%;height:100%;object-fit:contain;}
+.tour-brand{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:#003A70;border-radius:11px;margin-bottom:10px;}
+.tour-brand img{width:28px;height:32px;object-fit:contain;}
+@media(max-width:360px){.app-header .logo-slot--navy{display:inline-block;width:20px;height:24px;padding:1px;}}

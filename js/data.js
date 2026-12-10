@@ -4,8 +4,8 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = "hiveHelpState_mobile_v1"; // Fresh demo seed; prior prototype data is left untouched.
-  const USER_KEY = "hiveHelpUser_mobile_v1";
+  const STORAGE_KEY = "hiveHelpState_v4"; // Fresh demo seed; prior prototype data is left untouched.
+  const USER_KEY = "hiveHelpUser_v1";
 
   // Fallback copy of data/mock-data.json so the prototype still works if opened directly via file://
   const FALLBACK_DATA = {
@@ -423,7 +423,7 @@
     function enrich(st){st.reminders=st.reminders||[];st.assignments.forEach(a=>{if(!a.dueDate){const m=a.details.match(/Due Dec (\d+)/);if(m)a.dueDate="2026-12-"+m[1].padStart(2,"0");}});for(const [course,titles] of Object.entries(extras)){const base=st.notes.find(n=>n.course===course);if(!base)continue;titles.forEach((title,i)=>{const id="sample-"+course.replace(/ /g,"-")+"-"+i;if(!st.notes.some(n=>n.id===id))st.notes.push({...base,id,title,fileType:"Text",fileName:id+".txt",preview:"Sample class recap · "+title,content:"Illustrative sample note: "+title+".\n\n"+base.content});});}return st;}
 
 
-    const savedRaw = localStorage.getItem(STORAGE_KEY);
+    const savedRaw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("hiveHelpState_mobile_v1");
     if (savedRaw) {
       try {
         const parsed = JSON.parse(savedRaw);
@@ -471,10 +471,10 @@
     }
   }
 
-  function getSavedProfile(email){try{return JSON.parse(localStorage.getItem("hiveMobileProfile_"+email.toLowerCase())||"null");}catch{return null;}}
+  function getSavedProfile(email){try{return JSON.parse(localStorage.getItem("hiveProfile_"+email.toLowerCase())||localStorage.getItem("hiveMobileProfile_"+email.toLowerCase())||"null");}catch{return null;}}
   function setCurrentUser(user) {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
-    localStorage.setItem("hiveMobileProfile_"+user.email.toLowerCase(),JSON.stringify(user));
+    localStorage.setItem("hiveProfile_"+user.email.toLowerCase(),JSON.stringify(user));
   }
 
   function clearCurrentUser() {

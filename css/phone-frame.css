@@ -1,0 +1,45 @@
+/* Desktop preview: fixed phone geometry, uniformly scaled to fit the window.
+   A 390 × 844 CSS-pixel screen with a 6px bezel; actual mobile stays unchanged. */
+:root { --preview-width:402px; --preview-height:856px; --phone-scale:1; }
+html,body { background:#FCF8EC; }
+body .device-stage, body[data-page=login] .device-stage, body[data-page=register] .device-stage {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100dvh; padding:16px;
+  background:radial-gradient(ellipse at 50% 0%,#FFF0C6 0%,#FCF8EC 56%,#F4F1E9 100%);
+}
+body[data-page] .app-device {
+  position:relative; display:flex; flex-direction:column; flex:none;
+  width:var(--preview-width); max-width:none; height:var(--preview-height); min-height:0;
+  margin:0; overflow:hidden; border:6px solid #11151B; border-radius:38px;
+  box-shadow:0 0 0 1px #11151B,0 16px 38px #08294B1C;
+  isolation:isolate; zoom:var(--phone-scale);
+}
+/* A compact, decorative phone status bar, visible only in the desktop frame. */
+body[data-page] .status-bar {
+  position:relative; display:flex!important; flex:0 0 30px; align-items:center;
+  padding:4px 16px 3px; border:0; background:#F5BE39; color:#08294B;
+  font-size:11px; line-height:1;
+}
+body[data-page=login] .status-bar,body[data-page=register] .status-bar {background:#FFE4A0;}
+body[data-page] .status-bar>span:nth-child(2) {visibility:hidden;}
+body[data-page] .status-bar::after {
+  content:''; position:absolute; left:50%; top:0; transform:translateX(-50%);
+  width:116px; height:18px; border-radius:0 0 12px 12px; background:#11151B; pointer-events:none;
+}
+body[data-page=login] .app-device {background-attachment:scroll;}
+body[data-page=login] .app-scroll,body[data-page=register] .app-scroll {
+  flex:1 1 0; min-height:0; width:100%; max-width:none; overflow-y:auto;
+  overscroll-behavior-y:contain; scrollbar-width:thin; scrollbar-color:#D9A42B transparent;
+}
+body[data-page=login] .welcome-lockup {min-height:365px;}
+body[data-page=login] .opening-h {font-size:122px;}
+body[data-page=login] .opening-words {font-size:51px;}
+body[data-page=login] .opening-comb {width:43px;}
+body[data-page=dashboard] .app-scroll {scrollbar-width:thin; scrollbar-color:#D9A42B transparent;}
+.home-hero h2 {font-size:1.9rem;}
+.bottom-nav {flex:0 0 auto;}
+.bottom-nav__btn {min-width:0;}
+.popover {max-height:calc(var(--preview-height) - 160px);}
+.welcome-guide {width:342px; max-width:calc(100% - 28px); max-height:calc(100dvh - 52px); padding:22px;}
+.welcome-guide::backdrop {background:#08294B60; backdrop-filter:none;}
+#install-app,#install-help {display:none!important;}

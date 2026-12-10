@@ -1,7 +1,7 @@
 /* Offline app shell. No remote student information is cached. */
-const CACHE = 'hive-help-mobile-shell-v1';
+const CACHE = 'hive-help-mobile-shell-v8';
 const ROOT = new URL('./', self.location.href);
-const PATHS = ['./','index.html','register.html','dashboard.html','css/styles.css','css/mobile-app.css','js/data.js','js/auth.js','js/dashboard.js','js/install.js','data/mock-data.json','manifest.json','icons/app-192.png','icons/app-512.png'];
+const PATHS = ['./','index.html','register.html','dashboard.html','css/styles.css','css/mobile-app.css','css/phone-frame.css','js/data.js','js/auth.js','js/dashboard.js','js/install.js','js/phone-frame.js','data/mock-data.json','manifest.json','icons/app-192.png','icons/app-512.png','icons/hive-logo-yellow.png','icons/hive-logo-navy.png','icons/hive-logo-cream.png'];
 const URLS = new Set(PATHS.map(path => new URL(path, ROOT).href));
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([...URLS])).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('hive-help-mobile-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
