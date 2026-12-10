@@ -1123,6 +1123,10 @@ body[data-page=register] .app-device{background:linear-gradient(180deg,#FFF0C6 0
 body[data-page=login] .app-scroll,body[data-page=register] .app-scroll{overflow:visible;flex:0 0 auto;min-height:0}
 body[data-page=login] .app-scroll{justify-content:flex-start;gap:0;padding:0 18px 50px}
 body[data-page=login] .welcome-lockup{min-height:54vh;min-height:54svh;width:100%;align-items:center;padding:28px 0 16px;flex:0 0 auto}
+
+body[data-page=login] .opening-brandmark{display:flex;justify-content:center;align-items:center;width:min(100%,980px);padding:0 10px;}
+body[data-page=login] .opening-brandmark img{display:block;width:min(100%,980px);height:auto;filter:drop-shadow(0 10px 22px rgba(8,41,75,.08));}
+
 body[data-page=login] .opening-h{font-size:clamp(120px,31vw,280px)}
 body[data-page=login] .opening-words{font-size:clamp(51px,13vw,118px)}
 body[data-page=login] .opening-comb{width:clamp(50px,13vw,125px);color:#B57C08;margin-left:12px}
