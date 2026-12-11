@@ -54,3 +54,6 @@ Desktop uses a fixed 390 × 844 logical screen with a 6px black bezel (402 × 85
 
 ## V8 branding
 Uses supplied navy, cream and yellow marks on the app header, navigation drawer, welcome tour and browser/app icon. Existing welcome wordmark, data keys, phone frame and features are unchanged.
+
+## V11 — Welcome artwork
+The approved welcome graphic is cropped to its visible alpha bounds (no change to the artwork), centered and scaled to fill the available width, capped at 540px in presentation view. The service worker caches the new graphic. Existing functionality and saved data are unchanged.

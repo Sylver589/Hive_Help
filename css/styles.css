@@ -1124,8 +1124,8 @@ body[data-page=login] .app-scroll,body[data-page=register] .app-scroll{overflow:
 body[data-page=login] .app-scroll{justify-content:flex-start;gap:0;padding:0 18px 50px}
 body[data-page=login] .welcome-lockup{min-height:54vh;min-height:54svh;width:100%;align-items:center;padding:28px 0 16px;flex:0 0 auto}
 
-body[data-page=login] .opening-brandmark{display:flex;justify-content:center;align-items:center;width:min(100%,980px);padding:0 10px;}
-body[data-page=login] .opening-brandmark img{display:block;width:min(100%,980px);height:auto;filter:drop-shadow(0 10px 22px rgba(8,41,75,.08));}
+body[data-page=login] .opening-brandmark{display:flex;justify-content:center;align-items:center;width:min(100%,540px);padding:0;margin-inline:auto;flex:0 1 auto;}
+body[data-page=login] .opening-brandmark img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;}
 
 body[data-page=login] .opening-h{font-size:clamp(120px,31vw,280px)}
 body[data-page=login] .opening-words{font-size:clamp(51px,13vw,118px)}
@@ -1138,3 +1138,6 @@ body[data-page=register] .app-scroll{width:100%;max-width:720px;margin:0 auto;al
 /* V5: searchable program list and visible selected-day agenda. */
 .program-search-wrap{margin:0 0 9px}.program-search-wrap>.form-hint{display:block;margin-bottom:5px;color:var(--blue-dark)}.program-search-field{display:flex;align-items:center;gap:8px;position:relative}.program-search-field>svg{position:absolute;left:12px;color:var(--blue-dark);pointer-events:none}.program-search-field>.form-input{min-width:0;flex:1;padding-left:38px}.program-search-field>.btn{flex:0 0 auto}.program-search-status{margin:5px 0 0;color:var(--text-muted)}.calendar-day-panel{padding:14px 16px;background:#fff;border:1px solid var(--border-color);border-radius:14px;margin:12px 0 16px;scroll-margin-top:12px}.calendar-day-panel h3{margin:0 0 8px;color:var(--blue-dark);font-size:1.13rem}.calendar-day-panel .eyebrow{margin:0 0 5px}.calendar-day-panel .checklist{margin:0;max-height:235px;overflow-y:auto;overscroll-behavior-y:contain}.calendar-day-panel .checklist-row{padding:10px 12px}.calendar-day-panel .empty-state{padding:7px 0;color:var(--text-muted);text-align:left;border:0;background:transparent}.install-help{margin:10px 0 0;font-size:.82rem;color:var(--blue-dark)}
 
+
+/* Keep desktop presentation controls out of the actual mobile layout. */
+.preview-toggle-wrap{display:none;}
